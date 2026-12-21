@@ -13,3 +13,5 @@ results/figures/*
 !results/figures/ablation.pdf
 !results/figures/perspective_compare.png
 !results/figures/parallax_compare.png
+
+!results/reproducibility/

@@ -1,0 +1,227 @@
+{
+  "panoramas/APAP-01_garden/global.png": [
+    [
+      414,
+      738,
+      3
+    ],
+    "8aea685c31befba5452403a1ad89d4ea2e3c949b1998ead18a9f0408d0433f6f",
+    "d56b08ef59df0f7283f435a26447c999ff06293a64f940638dc7029ea6e4cbc2"
+  ],
+  "panoramas/APAP-01_garden/mesh.png": [
+    [
+      364,
+      680,
+      3
+    ],
+    "a1029a9f1c4d1449fbc1411cb8424283a7514c3490f7b99133816ee7f8bd7189",
+    "cdca8ff6f56100013d5b48964210678fffc57abcd090174cc1acd2a5d0ee0e17"
+  ],
+  "panoramas/DHW-01_forest/global.png": [
+    [
+      409,
+      737,
+      3
+    ],
+    "cb7581685313d0c66cf30e72432ab009b5396ca1627493a33836436679728283",
+    "d214b667026fd43bb83e047edf22b91686d982068db925c3802172afe962a027"
+  ],
+  "panoramas/DHW-01_forest/mesh.png": [
+    [
+      373,
+      679,
+      3
+    ],
+    "070a51facb7a4f6a0ca60433c934490045331d2680fdb42f1fbb8edd7d6be32f",
+    "64c408e2e827fd6408cf709f89bd736f8742a8a132557741bb5a837487c437f0"
+  ],
+  "panoramas/GES-01_Building-1/global.png": [
+    [
+      437,
+      549,
+      3
+    ],
+    "73621614ab2de995c695bd43816ec0fc44b7defc47035e059af5bcf45c5a8017",
+    "37ab472c09e0da3a5c0efae45811e6970dd0ecf49cd1f22874f6dcdad7997a76"
+  ],
+  "panoramas/GES-01_Building-1/mesh.png": [
+    [
+      420,
+      513,
+      3
+    ],
+    "7da1bba7162768b2d959f65b09203fb3eaba5d201e95d37eda806d9dd443541e",
+    "0c7aeb479da880da70955b22d97acc9236c9914806e9c33752faacb1703ad8bd"
+  ],
+  "panoramas/GES-18_RailStation-1/global.png": [
+    [
+      1108,
+      895,
+      3
+    ],
+    "971eb1c1af6ddef8bcafb4b61a96412c6d033842fa1a091244a8057880ec3ee5",
+    "bd5156f018a521022092eb0ba5c4a8f6d2513559912cbf2ea53fd72355d2e2a9"
+  ],
+  "panoramas/GES-18_RailStation-1/mesh.png": [
+    [
+      937,
+      772,
+      3
+    ],
+    "ad4c90a51cefcc5442eb94c1817e38b95be6e57d9f025204bc0b5246d832c62e",
+    "e1d2520c182e4e73d2014903b49819d7a26d411e4c5d4b6ce644f9222e0e07d8"
+  ],
+  "panoramas/LPC-01_library/global.png": [
+    [
+      1150,
+      853,
+      3
+    ],
+    "68285d922b4a0087a647728647b522c26dbadd42aee917e2f8df9ae1397d91fc",
+    "d66fb197606ffef14eb91791d6e9984c45537dc47f2e45c9c2258fa146475ddf"
+  ],
+  "panoramas/LPC-01_library/mesh.png": [
+    [
+      933,
+      760,
+      3
+    ],
+    "bfe280ca2f5e2d1e08c16bdc1bf4decd3dbb809a808f82800692c685e8c0e747",
+    "a68cc214ced88ca08e4e3773ab3a852eda77c6780562e869e9d5b2099ff5d439"
+  ],
+  "panoramas/SPHP-01_bridge/global.png": [
+    [
+      640,
+      623,
+      3
+    ],
+    "ffe9778493c091ae9549334dcbaf92e420a5ee0fd0822630278b9f865f752338",
+    "a03cac2b124bd6b4cb6ab1d1c5e6ede28d32ce66569388cd669cf52610d17e28"
+  ],
+  "panoramas/SPHP-01_bridge/mesh.png": [
+    [
+      574,
+      546,
+      3
+    ],
+    "f56815e2a35666ea8fc7e48876d4bc74eb7cababdd395686f46aeddbd66ccaa7",
+    "7cded4b96561c0cbdade74124799f59fa568294508dc9145b68da122f6282da8"
+  ],
+  "panoramas/exposure/global.png": [
+    [
+      360,
+      640,
+      3
+    ],
+    "da91af4036c441f6754089cf51367aa4072d0b53d1ebc5ae16dff75bd28ebcdf",
+    "3e967682b84fed9506d1e26516b3f59da2aa25a04c803f4e90596a1cdd4682d6"
+  ],
+  "panoramas/exposure/mesh.png": [
+    [
+      360,
+      640,
+      3
+    ],
+    "3953cdc897dc2b721087548400a98737476710408d709ae8737482ab4845e82c",
+    "1c6862063cd4075a015060f31682f750f3ed7d6867e4cf34fc43a6e0857de869"
+  ],
+  "panoramas/low_overlap/mesh.png": [
+    [
+      486,
+      535,
+      3
+    ],
+    "ef42fbe5863b82eb3bb893957e8f6f0cadfb85c725cd4368025e09934fc4620e",
+    "d2da693ff7cde37fdc53c0b0151e242ab3de4550551b2f3823731456107e2820"
+  ],
+  "panoramas/moving/global.png": [
+    [
+      360,
+      640,
+      3
+    ],
+    "2b39da4b02ce4d79386be4a2a1df93024a0de97fa5af0ca1e0a16ee979417104",
+    "c9eb962d703527c430e326113634300dcfeb08b18643860efb08680b7da9fd5a"
+  ],
+  "panoramas/moving/mesh.png": [
+    [
+      360,
+      640,
+      3
+    ],
+    "04be0e08ec5761f15d1222dd5db0e57afab31af16c3db438343ade3742118c0b",
+    "f9d751d917e5e697726bc03591786f5a7b0755699c8926351b7c03cdab26e998"
+  ],
+  "panoramas/parallax/global.png": [
+    [
+      360,
+      672,
+      3
+    ],
+    "ddf518a9b0c81ec14d24141fbdad8c03df097f624a77d3fca2815fe69964e514",
+    "5e3450fd7a61bc846a552344b3e326ab84f7c31c2ae0c1c83b3245fc918252f5"
+  ],
+  "panoramas/parallax/mesh.png": [
+    [
+      360,
+      672,
+      3
+    ],
+    "46e7f5721507caa3bfcdc1a57f1f26ab8261473ff90efebd3938aec2ad605367",
+    "ffcb344e8c7df66fafc8fba906d5feffe4e92de84865c454a3f6d3e00ae32def"
+  ],
+  "panoramas/periodic/global.png": [
+    [
+      716,
+      597,
+      3
+    ],
+    "92aad917d29600c3af181fbba36e23a182a813ebbe5cb9c63db23abcd2df2b01",
+    "03695b31a58111a2950872f55278d46cb2f77182f60ae2000f58ac96435450cf"
+  ],
+  "panoramas/periodic/mesh.png": [
+    [
+      360,
+      500,
+      3
+    ],
+    "72b68caac2a1e41ab0daca190b98a50ce76e69500f8aaccf3fa213d7eb53e438",
+    "4a731336386f0fbe09e20bf8407ec19ea568767ee8bb92bc26e44a967daf10fe"
+  ],
+  "panoramas/perspective/global.png": [
+    [
+      360,
+      500,
+      3
+    ],
+    "5e2db2695533deb501e916b6bef9815af48490abd0ec14639861ab167c99e462",
+    "fdff4684dec5c0d6b0b1205dfbdd078d2a06cf290427712edad3e5b6db85b588"
+  ],
+  "panoramas/perspective/mesh.png": [
+    [
+      360,
+      502,
+      3
+    ],
+    "a2b30526187f374ee3e8e98c710ecd1964f82c0b239334970fc46f4294844037",
+    "a5e8f012d7fe06b4160693ffd0e441b17693b8b9d56cdaca66fcaaa16d43e17f"
+  ],
+  "panoramas/translation/global.png": [
+    [
+      360,
+      640,
+      3
+    ],
+    "1bd14d5ef797d85df25d3e1d711d99ee5e37831973d8111d098e6097410a7960",
+    "d2c99b2d0713289f493169c3e2155921f3f773b359886c5c9d4fb6d3ba2912cf"
+  ],
+  "panoramas/translation/mesh.png": [
+    [
+      360,
+      640,
+      3
+    ],
+    "ac2b57d422daec693f1ed959bf23323218140623f9d1e1fcc890c52474835dea",
+    "81c502bfbc227e9620a789b93b6177a9f0e0c698ee0624027a586e36103f4d3a"
+  ]
+}

@@ -65,3 +65,15 @@ Thư mục mới có metrics, logs, panoramas và figures. Khi chỉ có dữ li
 3. Chứng minh tỷ số phức bất biến khi quay, co giãn đều và tịnh tiến. Giải thích vì sao nhân căn trọng số vào hàng bình phương tối thiểu.
 4. Vì sao homography có bow bằng 0 nhưng vẫn kéo giãn hình? Phân biệt bảo toàn đường thẳng với bảo toàn góc.
 5. Vì sao SSIM giảm khi thay đổi phơi sáng? Giải thích vai trò mặt nạ và trường hợp mesh xuất ảnh sai ở low_overlap.
+
+## Kiểm chứng độc lập
+
+Từ gốc bản clone mới, dùng Python 3.12 và môi trường ảo như phần cài đặt. Với máy mới, bỏ qua hướng dẫn kích hoạt môi trường có sẵn trên Cloud. Lệnh smoke tạo ảnh tổng hợp riêng. Full tải GES-50 từ nguồn công khai, chạy đúng 119 lượt, dựng hình và chạy bốn notebook. Đây là giao thức báo cáo, khác tùy chọn --full của run_experiments.py.
+
+```bash
+python scripts/reproduce.py --mode smoke
+python scripts/reproduce.py --mode full
+python scripts/reproduce.py --mode verify
+```
+
+Dùng cùng `--out /đường/dẫn/mới` cho cả ba bước nếu muốn đổi thư mục mặc định results/independent. Mỗi bước từ chối ghi đè thư mục đích của nó. Full nhận thêm `--dataset /đường/dẫn/Dataset` để đọc GES-50 có sẵn. Verify nhận `--reference /đường/dẫn/results` chứa metrics/raw.csv và panoramas hoặc reproducibility/image_hashes.json. Không đưa ảnh thật lên Git. Nếu hash điểm ảnh khác, cần cấp ảnh gốc để tính độ lệch và dựng bản đồ sai khác. Full dùng thư mục tạm cho dữ liệu tải về, chỉ giữ manifest và kết quả. Các đường dẫn tương đối trong manifest thuộc phiên chạy đó.
