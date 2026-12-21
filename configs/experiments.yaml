@@ -1,0 +1,10 @@
+width: 500
+scenes: [GES-01_Building-1, DHW-01_forest, LPC-01_library, SPHP-01_bridge, GES-18_RailStation-1, APAP-01_garden]
+ablations:
+  no_ges: {ges: 0}
+  uniform: {adaptive: false}
+  coarse: {cell: 60}
+  stronger: {ges: 3}
+  loose: {ratio: 0.85}
+timing_widths: [320, 500, 720]
+repeats: 3

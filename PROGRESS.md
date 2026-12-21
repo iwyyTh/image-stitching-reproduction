@@ -1,0 +1,13 @@
+# Tiến độ
+- M0 đạt 1 smoke test sau cài đặt. Python 3.12, CPU, cài editable.
+- M1 đọc C++, kiểm tra 50 graph. CVF 403. Chọn biến thể không HED, chưa đối chiếu PDF.
+- M2 đạt 2 tests. 50 cảnh, 340 ảnh, 370 cạnh hợp lệ, loại cạnh 2→3 GES-05. 8 cặp tổng hợp.
+- M3 đạt 11 tests. DLT chuẩn hóa sau RANSAC. Đã dựng hình perspective.
+- Bổ sung M1 trước M4. Đọc PDF chính được tải lên, xác minh (1–9), chưa có phụ lục.
+- M4 đạt 15 tests sau sửa ndindex. LSMR phức, một ảnh cố định, nghịch đảo song tuyến tính.
+- M5 đạt 17 tests. Tách GT và fit, SSIM cửa sổ hợp lệ, thống kê theo nhóm.
+- M6 chạy lại sau sửa probe chồng hẹp. 22 tests, SHA-256 tập chọn khớp. 119 lượt gồm 28 chính, 55 ablation, 36 timing. Thành công xuất ảnh thật 12/12, tổng hợp 13/16.
+- M7 đã tạo hình, bảng, bốn notebook và tài liệu Chương 3–5. Notebook chạy được, đã chỉnh hiển thị inline và thư mục cấu hình Jupyter.
+- M8 hiện tại. Đã cài editable từ môi trường Python 3.12 sạch, pip check đạt, thử hai CLI. Sau bổ sung cơ chế bảo vệ đầu ra, pytest đạt 23/23, 13 cảnh báo deprecation Matplotlib/pyparsing. Ruff check và format đạt trên 18 tệp. Kiểm tra bốn notebook đã thực thi, thử lại notebook 04 ở đích tạm sau bổ sung STITCH_RUN. Các liên kết tài liệu, PNG và bảng tổng hợp đối chiếu CSV đạt.
+- Tiếp tục từ checkpoint M6–M7, không chạy lại chiến dịch. verify_results.py đối chiếu trong bộ nhớ perspective, GES-01_Building-1, low_overlap và blank với môi trường sạch. Khớp số đo ngoài thời gian và pixel của 5 panorama, tái hiện 3 lỗi. Cả 60 tệp kết quả trước khi tiếp tục giữ nguyên SHA-256.
+- Trạng thái chung là tái hiện một phần. Còn thiếu phụ lục để đối chiếu hệ GSP và thiếu mốc độc lập cho ảnh thật. Chưa chạy toàn bộ 370 cạnh hoặc thử Ubuntu. HED không dùng theo yêu cầu. C++ gốc và APAP chưa chạy. Hướng tiếp theo là gán điểm kiểm tra độc lập, đối chiếu phụ lục khi có rồi đánh giá mở rộng với --full ở thư mục mới.

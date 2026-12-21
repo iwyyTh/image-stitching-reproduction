@@ -1,0 +1,1 @@
+Use the existing checkout. Run pytest and update PROGRESS.md after changes. Keep code in English and academic documentation in Vietnamese. Never redistribute external imagery without permission. Separate synthetic and real results.

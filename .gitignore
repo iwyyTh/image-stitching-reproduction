@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.egg-info/
+.*cache/
+.ipynb_checkpoints/
+data/*/
+results/*/
+!results/metrics/
+!results/figures/
+results/figures/*
+!results/figures/errors.pdf
+!results/figures/runtime.pdf
+!results/figures/ablation.pdf
+!results/figures/perspective_compare.png
+!results/figures/parallax_compare.png

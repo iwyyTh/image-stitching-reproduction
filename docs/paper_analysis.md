@@ -1,0 +1,15 @@
+# Phân tích GES-GSP (Du và cộng sự, CVPR 2022)
+PDF chính do người dùng cung cấp đã được đọc. [CVF](https://openaccess.thecvf.com/content/CVPR2022/html/Du_Geometric_Structure_Preserving_Warp_for_Natural_Image_Stitching_CVPR_2022_paper.html) trả 403, thiếu phụ lục triển khai hệ thưa. §3.1 (1) là GSP, §3.2 ghép biên HED và LSD rồi nối nét, §3.3 (2–7) giữ cả đường cong bằng tam giác, §3.4 (8–9) giảm ảnh hưởng cấu trúc sâu trong vùng chồng. §4 dùng SIFT VLFeat và lưới 40 px. Xem bảng đối chiếu và công thức ở hai tài liệu liên kết cuối trang.
+
+Một homography giữ đường thẳng nhưng không cùng lúc mô tả hai mặt phẳng có parallax khi camera tịnh tiến. Lưới linh hoạt có thể làm cong khung cửa. Ý tưởng đáng nghiên cứu trong mã là ràng buộc hình dạng mẫu biên qua hai điểm neo, đồng thời khớp các ảnh và điều hòa biến dạng.
+
+Trong Code/main.cpp các hệ số truyền vào lần lượt là 1 (alignment), 0.75 (local), 6 và 20 (global 2D), 1.5 (content). Stitching/NISwGSP_Stitching.cpp::solve_content lập hệ từ Mesh/MeshOptimization.cpp. prepareAlignmentTerm ghép hai tổ hợp đỉnh nội suy, prepareSimilarityTerm dùng láng giềng cạnh và trọng số thay đổi theo vùng. Feature/ImageData.cpp (hàm getContentSamplesPoint) dùng HED, làm mảnh, góc Harris và contour. Feature/MultiImage.cpp::calcTriangleUV biểu diễn mẫu qua dây cung và chiều cao. prepareContentPreservingTerm thêm hai hàng cho mỗi mẫu với trọng số riêng. C++ có nhánh solve bỏ content. Không chạy bản Visual Studio (OpenCV 4.4, VLFeat, Eigen, HED với đường dẫn Windows cố định trong Util/EdgeDetection.cpp). HED vi phạm điều kiện không dùng mạng.
+
+Đồ án giữ ý tưởng tọa độ tương đối và tối ưu thưa, chỉ biến dạng ảnh nguồn. Xem công thức và giả mã trong methodology.md, đối chiếu trong reproduction_status.md. Với N,M descriptor 128 chiều, BF tốn O(128NM), DLT 9 cột tốn O(N) với SVD mỏng khi đủ hàng. Mỗi hàng lưới chỉ liên quan số đỉnh bị chặn nên mỗi vòng LSMR tốn O(nnz). Bộ nhớ ảnh tỉ lệ diện tích canvas. Không có bảo đảm nghiệm tối ưu bình phương nhỏ nhất giữ lưới khả nghịch.
+
+### Đối chiếu cần chú ý
+- (3–4) in độ cao và dấu khó dùng trực tiếp với ma trận quay của (2). C++ chia chiều cao cho độ dài dây trong calcTriangleUV và kiểm tra dấu tích có hướng AB × AC. Ở đây ép điều kiện tái tạo (2) bằng phép chia phức. Kiểm thử cả hai phía dây và phép đồng dạng khác đơn vị.
+- (8) ghi ε = 0.01. MultiImage.cpp::getSamplesWeight khởi tạo throsholdMin = 0.02. Dùng giá trị bài báo. (9) viết trọng số nhân sai số bình phương nên Python nhân căn vào hàng. C++ nhân trực tiếp sample_changed_weight vào hệ số trong prepareContentPreservingTerm. Bình phương hàng làm thay đổi ảnh hưởng tương đối. Không coi hai cách tương đương.
+- §4.2.1 khảo sát khoảng lấy mẫu, §4.2.2 so sánh trọng số đều và thích nghi, §4.2.3 minh họa biến dạng cục bộ. Đồ án lặp ý tưởng so sánh trọng số và đánh giá thêm bằng lưới kiểm tra, không nhận là lặp lại bảng điểm chuẩn. Giới hạn của prior toàn cục và các phương pháp trước được thảo luận trong §2–3.1 của bài báo.
+
+[Giải thích công thức, biến và giả mã](methodology.md) · [Bảng ánh xạ từng thành phần](reproduction_status.md)

@@ -1,0 +1,6 @@
+cell: 40
+interval: 40
+local: 0.75
+prior: 0.05
+ges: 1.5
+adaptive: true
