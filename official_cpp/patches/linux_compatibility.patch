@@ -1,0 +1,186 @@
+diff --git a/Code/Configure.h b/Code/Configure.h
+index 74bf370..6b5d283 100644
+--- a/Code/Configure.h
++++ b/Code/Configure.h
+@@ -1,4 +1,4 @@
+-﻿
++
+ //#define DP_NO_LOG
+ #define ASSESSMENT
+ 
+@@ -15,7 +15,12 @@
+ #include <set>
+ #include <dirent.h>
+ #include <algorithm>
+-#include <direct.h>
++#include <filesystem>
++#include <cmath>
++#include <cstring>
++#include <limits>
++#include <iomanip>
++#include <numeric>
+ using namespace std;
+ 
+ #include "opencv2/core/core.hpp"
+@@ -41,7 +46,10 @@ using namespace cv::dnn;
+ /******* you may adjust *******/
+ /******************************/
+ 
+-const int RUN_TYPE = 1;//0:GSP 1:GES-GSP
++#ifndef GES_GSP_RUN_TYPE
++#define GES_GSP_RUN_TYPE 1
++#endif
++const int RUN_TYPE = GES_GSP_RUN_TYPE;//0:GSP 1:GES-GSP
+ const string TXT_NAME = "-STITCH-GRAPH.txt";
+ 
+ 
+diff --git a/Code/Feature/ImageData.h b/Code/Feature/ImageData.h
+index 3ce1a79..8bd4eb3 100644
+--- a/Code/Feature/ImageData.h
++++ b/Code/Feature/ImageData.h
+@@ -14,7 +14,7 @@
+ #include "FeatureController.h"
+ #include "../Mesh/MeshGrid.h"
+ //#include "../Util/ReadLatALon.h"
+-#include <opencv2\imgproc\types_c.h>
++#include <opencv2/imgproc/types_c.h>
+ #include "../Util/EdgeDetection.h"
+ #include "../Util/Thin.h"
+ #include <opencv2/ximgproc.hpp>
+diff --git a/Code/Feature/MultiImage.cpp b/Code/Feature/MultiImage.cpp
+index a9b0df5..0a97636 100644
+--- a/Code/Feature/MultiImage.cpp
++++ b/Code/Feature/MultiImage.cpp
+@@ -1,6 +1,7 @@
+ ﻿
+ 
+ #include "MultiImages.h"
++#include <Eigen/Geometry>
+ 
+ MultiImages::MultiImages(const string& _file_name,
+ 	LINES_FILTER_FUNC* _width_filter,
+diff --git a/Code/Stitching/Parameter.cpp b/Code/Stitching/Parameter.cpp
+index f84231a..3e0c7de 100644
+--- a/Code/Stitching/Parameter.cpp
++++ b/Code/Stitching/Parameter.cpp
+@@ -1,4 +1,4 @@
+-﻿//
++//
+ //  Parameter.cpp
+ //  UglyMan_Stitching
+ //
+@@ -38,7 +38,51 @@ vector<string> getImageFileFullNamesInDir(const string& dir_name) {
+ 	else {
+ 		printError("F(getImageFileFullNamesInDir) could not open directory");
+ 	}
+-	return result;
++
++    // Linux: deterministic image ordering
++    auto numericStem = [](const std::string& name) {
++        const auto stem =
++            std::filesystem::path(name).stem().string();
++
++        return !stem.empty() &&
++            stem.find_first_not_of("0123456789") ==
++            std::string::npos;
++    };
++
++    const bool allNumeric = std::all_of(
++        result.begin(), result.end(), numericStem
++    );
++
++    if (allNumeric) {
++        std::sort(
++            result.begin(),
++            result.end(),
++            [](const std::string& a, const std::string& b) {
++                auto x = std::stoull(
++                    std::filesystem::path(a).stem().string()
++                );
++
++                auto y = std::stoull(
++                    std::filesystem::path(b).stem().string()
++                );
++
++                return x == y ? a < b : x < y;
++            }
++        );
++    } else {
++        std::sort(result.begin(), result.end());
++    }
++
++    std::cout << "========== IMAGE ORDER ==========" << std::endl;
++
++    for (std::size_t i = 0; i < result.size(); ++i) {
++        std::cout << "[" << i << "] "
++                  << result[i] << std::endl;
++    }
++
++    std::cout << "=================================" << std::endl;
++
++    return result;
+ }
+ 
+ bool isFileExist(const string& name) {
+@@ -53,12 +97,12 @@ Parameter::Parameter(const string& _file_name) {
+ 	file_dir = "./input-data/" + _file_name + "/";
+ 	result_dir = "./input-data/0_results/" + _file_name + "-result/";
+ 
+-	_mkdir("./input-data/0_results/");
+-	_mkdir(result_dir.c_str());
++	std::filesystem::create_directories("./input-data/0_results/");
++	std::filesystem::create_directories(result_dir.c_str());
+ #ifndef DP_NO_LOG
+ 	debug_dir = "./input-data/1_debugs/" + _file_name + "-result/";
+-	_mkdir("./input-data/1_debugs/");
+-	_mkdir(debug_dir.c_str());
++	std::filesystem::create_directories("./input-data/1_debugs/");
++	std::filesystem::create_directories(debug_dir.c_str());
+ #endif
+ 
+ 	//stitching_parse_file_name = file_dir + _file_name + "-STITCH-GRAPH.txt";
+diff --git a/Code/Util/EdgeDetection.cpp b/Code/Util/EdgeDetection.cpp
+index c85000e..46cd8af 100644
+--- a/Code/Util/EdgeDetection.cpp
++++ b/Code/Util/EdgeDetection.cpp
+@@ -1,4 +1,3 @@
+-﻿#pragma once
+ #include "EdgeDetection.h"
+ /// <summary>
+ /// HED detector
+@@ -13,8 +12,8 @@ void edgeDetection(cv::Mat& src, cv::Mat& dst, double threshold)
+ 	Mat blob = cv::dnn::blobFromImage(img, threshold, reso, false, false);
+ 
+ 	//Set your HED files path.
+-	string modelCfg = R"(F:\Projects\C++\GES-ImageStitching\model\deploy.prototxt)";
+-	string modelBin = R"(F:\Projects\C++\GES-ImageStitching\model\hed_pretrained_bsds.caffemodel)";
++	string modelCfg = "./model/deploy.prototxt";
++	string modelBin = "./model/hed_pretrained_bsds.caffemodel";
+ 	Net net = cv::dnn::readNet(modelCfg, modelBin);
+ 	if (net.empty()) {
+ 		std::cout << "net empty" << std::endl;
+diff --git a/Code/Util/Thin.cpp b/Code/Util/Thin.cpp
+index 3d580a9..d793b78 100644
+--- a/Code/Util/Thin.cpp
++++ b/Code/Util/Thin.cpp
+@@ -2,7 +2,7 @@
+ /// Skeletonization code 
+ ///
+ 
+-#include "Thin.h";
++#include "Thin.h"
+ 
+ 
+ Mat g_srcImage, g_dstImage, g_midImage, g_grayImage, imgHSVMask;//原始图、中间图和效果图
+diff --git a/Code/Util/Thin.h b/Code/Util/Thin.h
+index 2a32abb..1aea6df 100644
+--- a/Code/Util/Thin.h
++++ b/Code/Util/Thin.h
+@@ -1,6 +1,6 @@
+ ﻿#pragma once
+ #include "../Configure.h"
+-#include <imgproc/types_c.h>
++#include <opencv2/imgproc/types_c.h>
+ #include "../Feature/ImageData.h"
+ 
+ 

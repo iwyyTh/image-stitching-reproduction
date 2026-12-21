@@ -12,3 +12,15 @@
 - Tiếp tục từ checkpoint M6–M7, không chạy lại chiến dịch. verify_results.py đối chiếu trong bộ nhớ perspective, GES-01_Building-1, low_overlap và blank với môi trường sạch. Khớp số đo ngoài thời gian và pixel của 5 panorama, tái hiện 3 lỗi. Cả 60 tệp kết quả trước khi tiếp tục giữ nguyên SHA-256.
 - Trạng thái chung là tái hiện một phần. Còn thiếu phụ lục để đối chiếu hệ GSP và thiếu mốc độc lập cho ảnh thật. Chưa chạy toàn bộ 370 cạnh hoặc thử Ubuntu. HED không dùng theo yêu cầu. C++ gốc và APAP chưa chạy. Hướng tiếp theo là gán điểm kiểm tra độc lập, đối chiếu phụ lục khi có rồi đánh giá mở rộng với --full ở thư mục mới.
 - Kiểm chứng độc lập sau M8. GitHub 6993567, hai venv mới, README gốc và ba chế độ reproduce.py đều đạt. Mỗi lượt 119 dòng, 2484 đối chiếu đạt, 25 ảnh khớp, 3 lỗi dự kiến. Xem docs/reproducibility_report.md. Ubuntu 26.04 chưa thử. Không đổi thuật toán.
+
+## Task 01 — Đóng gói bản C++ chính thức cho Linux
+
+- Đã đối chiếu hai bản Linux với commit chính thức `21e5e8889abce3872e97baf1310382e3d3306cf8`. Bản vá trong `official_cpp/` áp dụng sạch trên bảy tệp. Cả 44 tệp mã và tiêu đề được xuất khớp hai cây Linux sau khi quy đổi giá trị `RUN_TYPE` theo biến thể và bỏ qua khoảng trắng trên một dòng trống.
+- Trên Ubuntu 26.04, GCC 15.2, OpenCV 4.10, Eigen 3.4 và VLFeat 0.9.21, đã biên dịch và liên kết thành công GSP (0) và GES-GSP (1) từ bản xuất sạch, ở hai thư mục tạm riêng, mỗi lần một tác vụ. Hướng dẫn tái lập nằm trong [README của gói C++](official_cpp/README.md).
+- Pytest đạt 23/23, có 13 cảnh báo API cũ từ Matplotlib/pyparsing. Task 01 chỉ kiểm chứng đóng gói và biên dịch C++, không chạy benchmark hay tạo kết quả mới trên ảnh thật hoặc ảnh tổng hợp.
+
+## Task 02 — Suy luận và kiểm chứng C++ trên một cảnh thật
+
+- Đã bổ sung lệnh chạy một cảnh trong `official_cpp/scripts/run_scene.sh`, dùng lại hai tệp thực thi của Task 01. Đã chạy GSP và GES-GSP trên GES-01_Building-1 với hai luồng OpenMP. Log, chỉ số, ảnh ghép và toàn bộ tệp gỡ lỗi được lưu riêng theo phương pháp dưới `official_cpp/results/` và được Git bỏ qua.
+- GSP đạt ma trận 9090 × 2100, 429 vòng lặp, RMSE do tác giả báo cáo 0.920326 và phần dư trung bình 1.37549. GES-GSP đạt 1134 mẫu, ma trận 11358 × 2100, 349 vòng lặp, RMSE 0.933322 và phần dư trung bình 1.25765. Tất cả số liệu ngoài thời gian khớp mốc thủ công ở độ chính xác đã ghi.
+- Cả sáu ảnh panorama, mesh và border khớp từng pixel trên bốn kênh. Phép kiểm chứng chỉ dùng cảnh thật tham chiếu. Pytest đạt 23/23 với 13 cảnh báo Matplotlib/pyparsing. [Lệnh tái lập, thời gian và định nghĩa chỉ số](official_cpp/README.md#chạy-một-cảnh-và-đọc-kết-quả).
