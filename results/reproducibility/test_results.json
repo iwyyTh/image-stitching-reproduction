@@ -1,0 +1,32 @@
+{
+  "passed": 23,
+  "failed": 0,
+  "skipped": 0,
+  "warnings": 13,
+  "seconds": 9.27,
+  "warning": "PyparsingDeprecationWarning",
+  "notebooks": {
+    "01_dataset_exploration.ipynb": {
+      "status": "PASS",
+      "seconds": 2.577,
+      "cells": 2
+    },
+    "02_baseline_demo.ipynb": {
+      "status": "PASS",
+      "seconds": 8.809,
+      "cells": 2
+    },
+    "03_proposed_method_demo.ipynb": {
+      "status": "PASS",
+      "seconds": 6.429,
+      "cells": 2
+    },
+    "04_experimental_analysis.ipynb": {
+      "status": "PASS",
+      "seconds": 3.944,
+      "cells": 2
+    }
+  },
+  "figures": 21,
+  "manifest_byte_equal": true
+}

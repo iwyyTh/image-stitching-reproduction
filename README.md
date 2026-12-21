@@ -77,3 +77,5 @@ python scripts/reproduce.py --mode verify
 ```
 
 Dùng cùng `--out /đường/dẫn/mới` cho cả ba bước nếu muốn đổi thư mục mặc định results/independent. Mỗi bước từ chối ghi đè thư mục đích của nó. Full nhận thêm `--dataset /đường/dẫn/Dataset` để đọc GES-50 có sẵn. Verify nhận `--reference /đường/dẫn/results` chứa metrics/raw.csv và panoramas hoặc reproducibility/image_hashes.json. Không đưa ảnh thật lên Git. Nếu hash điểm ảnh khác, cần cấp ảnh gốc để tính độ lệch và dựng bản đồ sai khác. Full dùng thư mục tạm cho dữ liệu tải về, chỉ giữ manifest và kết quả. Các đường dẫn tương đối trong manifest thuộc phiên chạy đó.
+
+[Báo cáo kiểm chứng độc lập](docs/reproducibility_report.md) · [Cài đặt Ubuntu](docs/ubuntu_setup.md) · [Xử lý sự cố](docs/troubleshooting.md) · [Kết quả kiểm chứng](results/reproducibility/verification_summary.json)
