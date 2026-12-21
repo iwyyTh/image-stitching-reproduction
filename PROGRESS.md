@@ -24,3 +24,21 @@
 - Đã bổ sung lệnh chạy một cảnh trong `official_cpp/scripts/run_scene.sh`, dùng lại hai tệp thực thi của Task 01. Đã chạy GSP và GES-GSP trên GES-01_Building-1 với hai luồng OpenMP. Log, chỉ số, ảnh ghép và toàn bộ tệp gỡ lỗi được lưu riêng theo phương pháp dưới `official_cpp/results/` và được Git bỏ qua.
 - GSP đạt ma trận 9090 × 2100, 429 vòng lặp, RMSE do tác giả báo cáo 0.920326 và phần dư trung bình 1.37549. GES-GSP đạt 1134 mẫu, ma trận 11358 × 2100, 349 vòng lặp, RMSE 0.933322 và phần dư trung bình 1.25765. Tất cả số liệu ngoài thời gian khớp mốc thủ công ở độ chính xác đã ghi.
 - Cả sáu ảnh panorama, mesh và border khớp từng pixel trên bốn kênh. Phép kiểm chứng chỉ dùng cảnh thật tham chiếu. Pytest đạt 23/23 với 13 cảnh báo Matplotlib/pyparsing. [Lệnh tái lập, thời gian và định nghĩa chỉ số](official_cpp/README.md#chạy-một-cảnh-và-đọc-kết-quả).
+
+## Task 03 — Kiểm chứng từ clone sạch
+
+- Đã clone độc lập checkpoint `4738ce0afec0e7c151611e18a056734f9fa6f6b3`. Clone ban đầu chỉ chứa tệp Git theo dõi. Kho chính thức được cung cấp riêng tại commit `21e5e8889abce3872e97baf1310382e3d3306cf8`. Đã áp dụng bản vá vào nguồn mới, dựng tuần tự hai biến thể với một tác vụ biên dịch mỗi lần và chạy bằng hai tệp thực thi vừa liên kết. Trình điều phối dùng môi trường Python 3.12 mới với các phụ thuộc từ requirements.txt.
+- Chỉ kiểm chứng cảnh thật GES-01_Building-1, 3 ảnh, OMP_NUM_THREADS=2. Cả chín trường số liệu ngoài thời gian của mỗi phương pháp khớp log và báo cáo đánh giá thủ công ở độ chính xác đã ghi.
+
+| Đại lượng | GSP | GES-GSP |
+| --- | ---: | ---: |
+| Ma trận (hàng × cột) | 9090 × 2100 | 11358 × 2100 |
+| Số mẫu hình học | null | 1134 |
+| Vòng lặp / sai số ước lượng | 429 / 2.19939e-16 | 349 / 1.91573e-16 |
+| RMSE do tác giả báo cáo | 0.920326 | 0.933322 |
+| Phần dư trung bình / SD do tác giả báo cáo | 1.37549 / 0.726634 | 1.25765 / 0.685556 |
+| Kích thước ảnh (rộng × cao) | 968 × 1113 | 965 × 1109 |
+| Thời gian giải / toàn tiến trình mới (s) | 0.0825 / 3.816329 | 0.1624 / 11.362287 |
+
+- Cả sáu ảnh panorama, mesh và border khớp từng pixel với bản thủ công trên bốn kênh 8 bit, kể cả alpha. Sai lệch tuyệt đối lớn nhất bằng 0. Thời gian chỉ dùng để tham khảo. Pytest đạt 23/23 với 13 cảnh báo Matplotlib/pyparsing.
+- Đã rà soát danh sách tệp Git, giữ nguyên mã Python và kết quả lịch sử. Tệp sinh ra, mã nguồn ngoài, dữ liệu ảnh và mô hình nằm ở các đường dẫn được bỏ qua. Đã bổ sung quy tắc bỏ qua tên tệp thông tin xác thực và tệp tạm thông dụng. [Hướng dẫn cho clone mới](official_cpp/README.md).

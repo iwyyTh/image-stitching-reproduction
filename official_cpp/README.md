@@ -8,10 +8,18 @@ Môi trường đối chiếu gồm Ubuntu 26.04, GCC 15.2 với C++17 và OpenM
 
 ```sh
 sudo apt update
-sudo apt install build-essential cmake git tar libopencv-dev libopencv-contrib-dev libeigen3-dev libvlfeat-dev
+sudo apt install build-essential cmake git tar libopencv-dev libopencv-contrib-dev libeigen3-dev libvlfeat-dev python3-opencv
 ```
 
-Chạy từ thư mục gốc của dự án tái hiện, với kho Git chính thức đã có tại `data/raw/official`. Script chuẩn bị đọc trực tiếp các tệp từ commit cố định bằng `git archive`, kiểm tra rồi áp dụng bản vá vào thư mục mới `official_cpp/source`. Tệp `model/CropLayer.h` là mã C++ cần khi biên dịch. Ảnh và trọng số HED không thuộc bản xuất.
+Trong clone mới, chạy từ thư mục gốc của dự án tái hiện để lấy mã, ảnh và mô hình từ kho chính thức. Nếu đã có kho này tại đúng commit, có thể liên kết nó vào `data/raw/official` và bỏ qua bước tải.
+
+```sh
+mkdir -p data/raw
+git clone https://github.com/flowerDuo/GES-GSP-Stitching.git data/raw/official
+git -C data/raw/official checkout --detach 21e5e8889abce3872e97baf1310382e3d3306cf8
+```
+
+Script chuẩn bị đọc trực tiếp các tệp từ commit cố định bằng `git archive`, kiểm tra rồi áp dụng bản vá vào thư mục mới `official_cpp/source`. Tệp `model/CropLayer.h` là mã C++ cần khi biên dịch. Ảnh và trọng số HED không thuộc bản xuất.
 
 ```sh
 official_cpp/scripts/prepare_source.sh

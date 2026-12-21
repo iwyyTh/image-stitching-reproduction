@@ -15,3 +15,16 @@ results/figures/*
 !results/figures/parallax_compare.png
 
 !results/reproducibility/
+
+# Local credentials and temporary files
+.env
+.env.*
+!.env.example
+.aws/
+credentials.json
+secrets.json
+*.key
+*.pem
+*.tmp
+*.swp
+*~
